@@ -217,7 +217,6 @@ power1=Quad, power2=Cubic, power3=Quart, power4=Quint, and a bare `power3` or
 | physarum | MIT | [RonanCamus/physarum](https://github.com/RonanCamus/physarum) `3c68aa6`, `physarum.js`, `index.html` |
 | capsule-nav | MIT | [ningqi24/deepseek-style-floating-navbar](https://github.com/ningqi24/deepseek-style-floating-navbar) `bac85cf`, `glass-navbar.js`, `glass-navbar.css` |
 | reaction-diffusion | MIT | [evoluteur/reaction-diffusion](https://github.com/evoluteur/reaction-diffusion) `2620644`, `js/rd.js`, `index.html`, `css/rd.css` |
-| paper-marbling | MIT | [fushanbobfan/ebru](https://github.com/fushanbobfan/ebru) `01b83ab`, `src/marble.js`, `src/pack.js`, `src/patterns.js`, `src/replay.js`, `src/gpu.js`, `src/tools.js`, `src/render.js`, `src/share.js`, `src/main.js`, `index.html` |
 | split-flap | MIT | [enavermate/splitflap](https://github.com/enavermate/splitflap) `730ce03`, `dist/chunk-6QR3BTCU.js`, `dist/chunk-L4NHPYXD.js` |
 | gradient-backdrop | MIT | [nonlineartom/gradient-backdrops](https://github.com/nonlineartom/gradient-backdrops) `ddad93d`, `assets/backdrop.js`, `examples/hero.html` |
 | upstream-streaks | MIT | [AmunM9/upstream-fx](https://github.com/AmunM9/upstream-fx) `355b663`, `dist/upstream.global.js` |
@@ -230,7 +229,6 @@ power1=Quad, power2=Cubic, power3=Quart, power4=Quint, and a bare `power3` or
 | koi-pond | MIT | [ShellB-App/Shell-B-Screensavers](https://github.com/ShellB-App/Shell-B-Screensavers) `34a9630`, `screensavers/koi-pond/index.html` (Koi Pond by Evie & Shell:B) |
 | sunset-sea | MIT | [keensense/sunset-sea](https://github.com/keensense/sunset-sea) `3a2982c`, `src/sunset.js`, `index.html` |
 | chladni-sand | MIT | [blvgor/resona-lab](https://github.com/blvgor/resona-lab) `31895f1`, `physics.js`, `renderer.js`, `app.js`, `index.html` |
-| scroll-reveal-css | MIT | [withmehmet/mogp-motion](https://github.com/withmehmet/mogp-motion) `e2db8dd`, `mogp-motion.css`, `index.html` |
 | liquid-tab-bar | MIT | [everyoneneedsasamwise/liquid-tab-bar](https://github.com/everyoneneedsasamwise/liquid-tab-bar) `fd3ebda`, `liquid-tab-bar.js`, `liquid-tab-bar.css`, `index.html` |
 | murmuration | MIT | [robotismo/art-sims](https://github.com/robotismo/art-sims) `28b1155`, `13-murmuration/index.html` |
 | grain-gradient | Apache-2.0 | [paper-design/shaders](https://github.com/paper-design/shaders) `7002061`, `packages/shaders/src/shaders/grain-gradient.ts` |
