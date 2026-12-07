@@ -4565,3 +4565,25 @@ Ranked top tier from the 2026-09-14 exclusions: `rainglass`, `lightleak`, `chrom
 ### Quiet day
 
 No new discoveries matching the 40-hour delivery window. One backlog attempt blocked on tooling (preview capture). Next run should try Solace or the top-ranked Codrops backlog items if preview tooling is fixed.
+
+## Scout log — 2026-10-26
+
+**Discovery status:** Quiet since 2026-09-14 watermark.
+
+**Sources checked:**
+- Codrops org repos: newest push still `RotatingOnScrollAnimations` 2026-06-18.
+- Codrops Creative Hub: newest demo still 2026-09-06 (face mask with MediaPipe; rejected — fetches models off-site).
+- Vendor releases: tsparticles v4.4.0 (2026-08-31, pre-watermark), lenis already vendored, paper-design cuts no releases.
+- GitHub search (css-animation, scroll-animation, etc., pushed after 2026-09-14): nothing section-shaped.
+- CodePen: blocked by Cloudflare bot challenge on `/trending`, `/picks`, RSS feeds; `/details` pages inaccessible.
+
+**New candidate found:**
+- **Solace shaders** (`HARSHITSHARMA18/shaders`): 14 WebGL effects (actually 9 source files), MIT, "Copyright (c) 2026 Harshit Sharma". Cleared to port in 2026-09-15 scout (checked for Shadertoy lifts; none found). React/Next wrapper needs rewriting to vanilla. Suitable for backlog ranking after first port is tested.
+
+**Backlog state:**
+- Shader-gallery `4e8d4cb2`: 57 shaders ranked, 19 shipped (sg-*), 38 waiting.
+  Top ranked not yet ported: `lightleak`, `chrome`, `damascus`, `foil`, `lightshow`, ...
+- 31 open scout PRs queued (most recent 2026-10-25); none merged. PR #68 has sg-obsidian, sg-rainglass; PR #66 has bg-scale-hover; others unreviewed.
+
+**This run:**
+No new portable discoveries. Backlog remains full. 31 PRs already queued without captain merge; adding more increases wait without clearing the line. Quiet day. Log updated, no port.
