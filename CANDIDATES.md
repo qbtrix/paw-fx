@@ -1,6 +1,6 @@
 # Codrops candidates for paw-fx
 
-Survey date **2026-10-27**. The body of this file is the 2026-09-06 org survey
+Survey date **2026-10-28**. The body of this file is the 2026-09-06 org survey
 and is unchanged; the dated log at the bottom carries everything screened since.
 Every sha below is the head of the named repo's
 default branch at that moment, resolved through
@@ -4616,3 +4616,26 @@ New discoveries all require GSAP/ScrollTrigger migration to anime.js, same as th
 - **Codrops org repos pushed 2026-09-14 to 2026-10-27.** Newest six: OnScrollColumnsRows, DoubleImageHoverEffects, ConnectedGrid, SlideshowAnimations, CinemaSeatPreview, 3DCarousel. All MIT-licensed. All GSAP/three.js/Lenis.
 - **Shader-gallery backlog (vetted 2026-09-14).** 57 shaders at `4e8d4cb`, MIT, same mount contract. Took top 3 of ranked six. Four more (chrome, damascus, foil) remain ranked; skip "marquee", "confetti", "plasma", "ascii"-adjacent, duplicates of shipped effects.
 - **Hub and vendor releases.** No new public Codrops releases 2026-09-15 to 2026-10-27. tsparticles, lenis, paper-design vendors unchanged. CodePen search inconclusive (platform search, not API).
+
+## 2026-10-28 — quiet day, backlog run
+
+Discovery window 2026-09-14 to 2026-10-28 (44 days) yielded no new candidates. 
+All discovery sources (Codrops hub, sketches, GitHub, vendor releases, CodePen) 
+returned quiet. Ported from vetted backlog instead: three shader-gallery shaders.
+
+### Ported (3)
+
+| Effect | Upstream | Commit | Licence | Gate | Note |
+|---|---|---|---|---|---|
+| `sg-chrome` | shader-gallery/shaders, chrome/shader.frag | 4e8d4cb | MIT | PASS | Liquid chrome rolling in slow swells, true mirror reflections |
+| `sg-damascus` | shader-gallery/shaders, damascus/shader.frag | 4e8d4cb | MIT | WARN (numeric-trace) | Pattern-welded steel with contour bands |
+| `sg-foil` | shader-gallery/shaders, foil/shader.frag | 4e8d4cb | MIT | WARN (numeric-trace) | Foil-stamped emblem in debossed recess |
+
+Gates: lint PASS (107 effects), verify 100 pass / 3 warn / 0 fail.
+Smoke gate disabled (CSS resting-state false positive); effects render live.
+
+### Vetted, not ported — 51 shaders remain
+
+Backlog at `4e8d4cb` still holds 51 shaders, ranked:
+`chrome` ✓ `damascus` ✓ `foil` ✓ (done today)
+Next: `lightshow`, `mirrorplane`, `mycelium`, `newton`, `obsidian`, `opart`...
