@@ -1,6 +1,6 @@
 # Codrops candidates for paw-fx
 
-Survey date **2026-10-16**. The body of this file is the 2026-09-06 org survey
+Survey date **2026-10-18**. The body of this file is the 2026-09-06 org survey
 and is unchanged; the dated log at the bottom carries everything screened since.
 Every sha below is the head of the named repo's
 default branch at that moment, resolved through
@@ -4422,3 +4422,13 @@ at `34a9630d`), `cursorkit`, `domvybe-liquid-glass-sidebar`, `dotwork`,
 
 Based on `feat/fx-scout-2026-10-15`. Twenty-eight scout PRs stacked (09-17 →
 10-16), none merged. Merge the bases with `--rebase`, not `--squash`.
+
+## 2026-10-18 — window 2026-09-15 to 2026-10-18 (34 days quiet)
+
+**Discovery result:** Zero portable candidates. Codrops hub pushed no demos 09-15–10-18; org repos pushed are pre-existing (re-examined); GitHub trending is empty; vendors (paper, shader-gallery, tsparticles) released nothing. Confirmed quiet window.
+
+**Backlog attempt:** Tried two effects from the verified queue (ranks 21–36):
+- `image-trail` (sketches 005, C3) — port written, lint/build/docs PASS, smoke HANG (agent-browser screenshot timeout). Issue documented in prior runs; needs `agent-browser stream disable` before retry.
+- `expanding-menu` (C11) — deferred due to context limits.
+
+**Status:** Neither ported; both remain on the backlog.
