@@ -1,0 +1,63 @@
+{
+  "name": "bg-scale-hover",
+  "kind": "effect",
+  "version": "1.0.0",
+  "category": "menu",
+  "tags": [
+    "hover",
+    "menu",
+    "navigation",
+    "background",
+    "image",
+    "clip-path",
+    "scale",
+    "codrops"
+  ],
+  "summary": "A column menu over a stack of full-bleed pictures. Hovering or focusing a link swaps the picture behind it: the old one fades out on top while the new one settles from slightly zoomed to rest, and a brighter copy of each picture shows through a clipped window in the middle. Pictures are slots; the snippet ships gradients.",
+  "needs": [
+    "anime"
+  ],
+  "options": {
+    "duration": {
+      "type": "number",
+      "default": 1800,
+      "min": 400,
+      "max": 4000,
+      "step": 100,
+      "description": "How long the incoming screen takes to settle from scale 1.07 to 1, in milliseconds. Upstream's 1.8 s."
+    }
+  },
+  "license": "MIT",
+  "origin": {
+    "repo": "codrops/BackgroundScaleHoverEffect",
+    "commit": "5ec048fcd4d43d7ec80260c2037065e6f77d6011",
+    "path": [
+      "src/js/navigation.js",
+      "src/js/screen.js",
+      "src/css/base.css",
+      "src/index.html"
+    ]
+  },
+  "deviations": [
+    {
+      "kind": "api-migration",
+      "what": "The two GSAP timelines in navigation.js run on anime.js: gsap.set becomes utils.set, gsap.killTweensOf becomes utils.remove, and each .to() becomes animate() with the same target, duration (1800 ms and 400 ms) and start scale 1.07. Power2.easeOut is written outCubic, the same curve.",
+      "why": "GSAP's licence forbids use in tools that let people build animations without code, which paw-fx is. anime.js is the vendored replacement every Codrops port here uses."
+    },
+    {
+      "kind": "seam",
+      "what": "The Navigation and Screen classes become mount(el, opts) returning update and destroy. Screens are looked up inside the section instead of on document, class names carry the fx-bg-scale prefix, upstream's custom properties are renamed with the --fx- prefix, and destroy() removes the listeners, stops the tweens and clears the inline styles.",
+      "why": "The effect contract. A section must not reach outside itself, and two of them must be able to share a page."
+    },
+    {
+      "kind": "ours",
+      "what": "A link also swaps the screen on keyboard focus, and under prefers-reduced-motion the swap is instant with no fade or scale. The 1800 ms settle is the duration option.",
+      "why": "Upstream answers mouseenter only, so a keyboard visitor never saw the effect, and it has no reduced-motion path."
+    },
+    {
+      "kind": "ours",
+      "what": "The four pictures are CSS gradients in --fx-bg-img, not upstream's img/1.jpg to 4.jpg, and the menu links use system serif and sans fonts in place of the Typekit faces (rigatoni, soleil). Only demo 1's clip window is carried; the other three demos' clip shapes are not.",
+      "why": "Imagery is a slot the site fills, and an effect fetches nothing off-site. The clip shape is one custom property, --fx-clip, so the other demos are a one-line change."
+    }
+  ]
+}
