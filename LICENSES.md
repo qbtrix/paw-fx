@@ -211,6 +211,8 @@ power1=Quad, power2=Cubic, power3=Quart, power4=Quint, and a bare `power3` or
 | sg-slipface | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `slipface/shader.frag` |
 | sg-nave | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `nave/shader.frag` |
 | sg-conduit | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `conduit/shader.frag` |
+| sg-engraving | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `engraving/shader.frag` |
+| sg-agate | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `agate/shader.frag` |
 | gobo-light | MIT | [thevangelist/tinseltown](https://github.com/thevangelist/tinseltown) `e31bfc8`, `src/tinseltown.js` + `src/shader.js` + `src/optics.js` + `src/options.js` + `src/cookies.js` |
 | bioluminescent-sea | MIT | [Raflael/ardentia](https://github.com/Raflael/ardentia) `7e1a155`, `index.html` |
 | wipe-glass | MIT | [Hixly/rain-on-glass](https://github.com/Hixly/rain-on-glass) `4d7bf1f`, `index.html` |
