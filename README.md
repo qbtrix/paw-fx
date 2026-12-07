@@ -2,6 +2,8 @@
 
 Vanilla animated-section library for Paw Sites. Every effect is a port of a named upstream (see `meta.json.origin`), served to site-building agents over MCP.
 
+**Live gallery:** [paw-fx.pawsites.workers.dev](https://paw-fx.pawsites.workers.dev). Every effect runs there, with its options, licence and upstream.
+
 ## Using an effect
 
 Three ways in, depending on who is asking.
@@ -26,7 +28,7 @@ npx shadcn@latest add <base>/items/paw-avatar.json
 ninety-nine). They are generated from the same build as the registry, so they
 cannot drift from it.
 
-`<base>` is `https://paw-fx.workers.dev`, where `dist/registry` is served from
+`<base>` is `https://paw-fx.pawsites.workers.dev`, where `dist/registry` is served from
 as a static Worker (`wrangler.toml`, no script: `assets` with no `main` is the
 whole thing). It is baked into the generated docs at build time, because an
 agent reading llms.txt in a chat window has no page to resolve a relative link

@@ -27,7 +27,7 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
 
 const ROOT = new URL("..", import.meta.url).pathname;
-const DEFAULT_BASE = "https://paw-fx.workers.dev";
+const DEFAULT_BASE = "https://paw-fx.pawsites.workers.dev";
 
 /** The shelves, in the order a reader should meet them. */
 const SHELF = {
