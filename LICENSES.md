@@ -206,6 +206,9 @@ power1=Quad, power2=Cubic, power3=Quart, power4=Quint, and a bare `power3` or
 | sg-foil | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `4e8d4cb`, `foil/shader.frag` |
 | sg-fluted | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `4e8d4cb`, `fluted/shader.frag` |
 | sg-circuit | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `4e8d4cb`, `circuit/shader.frag` |
+| sg-uptime | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `uptime/shader.frag` |
+| sg-glower | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `glower/shader.frag` |
+| sg-slipface | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `slipface/shader.frag` |
 | gobo-light | MIT | [thevangelist/tinseltown](https://github.com/thevangelist/tinseltown) `e31bfc8`, `src/tinseltown.js` + `src/shader.js` + `src/optics.js` + `src/options.js` + `src/cookies.js` |
 | bioluminescent-sea | MIT | [Raflael/ardentia](https://github.com/Raflael/ardentia) `7e1a155`, `index.html` |
 | wipe-glass | MIT | [Hixly/rain-on-glass](https://github.com/Hixly/rain-on-glass) `4d7bf1f`, `index.html` |
