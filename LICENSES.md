@@ -160,6 +160,7 @@ necessary departure from reading as invention.
 | dither-relief | MIT | [codepen.io/damarberlari/pen/pvgKamj](https://codepen.io/damarberlari/pen/pvgKamj), snapshot `774ee937`, retrieved 2026-09-07 |
 | glass-transition | MIT | [codepen.io/filipz/pen/JoGNQzm](https://codepen.io/filipz/pen/JoGNQzm), snapshot `504e2901`, retrieved 2026-09-07 |
 | bg-scale-hover | MIT | [codrops/BackgroundScaleHoverEffect](https://github.com/codrops/BackgroundScaleHoverEffect) `5ec048fc`, `src/js/screen.js` + `src/js/navigation.js` + `src/css/base.css` |
+| glass-lens | MIT | [kubai087/glasswork](https://github.com/kubai087/glasswork) `4f0b674`, `lens.js` + `glass.css` (code only: the Apple wallpaper files its NOTICE excludes are not used) |
 
 ## The seven Codrops ports
 
