@@ -213,6 +213,9 @@ power1=Quad, power2=Cubic, power3=Quart, power4=Quint, and a bare `power3` or
 | sg-conduit | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `conduit/shader.frag` |
 | sg-engraving | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `engraving/shader.frag` |
 | sg-agate | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `bb53438`, `agate/shader.frag` |
+| sg-slotlight | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `6701714`, `slotlight/shader.frag` |
+| sg-teeming | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `6701714`, `teeming/shader.frag` |
+| sg-shimmer | MIT | [shader-gallery/shaders](https://github.com/shader-gallery/shaders) `6701714`, `shimmer/shader.frag` |
 | gobo-light | MIT | [thevangelist/tinseltown](https://github.com/thevangelist/tinseltown) `e31bfc8`, `src/tinseltown.js` + `src/shader.js` + `src/optics.js` + `src/options.js` + `src/cookies.js` |
 | bioluminescent-sea | MIT | [Raflael/ardentia](https://github.com/Raflael/ardentia) `7e1a155`, `index.html` |
 | wipe-glass | MIT | [Hixly/rain-on-glass](https://github.com/Hixly/rain-on-glass) `4d7bf1f`, `index.html` |
@@ -273,21 +276,26 @@ which the build does automatically from the `paper` key's `licenseFiles`. Each
 `index.js` still carries the Apache-2.0 header comment and the "Powered by Paper
 Shaders" attribution the upstream project asks for.
 
-The twenty-five shader.gallery ports vendor nothing. Their GLSL ships as
+The thirty-seven shader.gallery ports vendor nothing. Their GLSL ships as
 `effects/sg-<name>/shader.frag`, byte-identical to the upstream file, SPDX header
 and all, and that header travels into every site because the whole file does.
 `index.js` repeats the same SPDX lines, so the MIT notice is present whether a
 reader opens the module or the shader. Seventeen are pinned at `cd06eee`; the
-eight added since, `sg-hologram` and `sg-suminagashi` from the 2026-09-14 survey,
+next ten, `sg-hologram` and `sg-suminagashi` from the 2026-09-14 survey,
 `sg-obsidian` and `sg-rainglass` from 2026-09-18, `sg-lightleak` from
-2026-09-20, `sg-chrome` and `sg-damascus` from 2026-10-03, and `sg-foil` from
-2026-10-04, are pinned at
-`4e8d4cb`, the head after the 59-shader expansion of 2026-09-08/09. Nothing was
+2026-09-20, `sg-chrome` and `sg-damascus` from 2026-10-03, `sg-foil` from
+2026-10-04, and `sg-fluted` and `sg-circuit` from 2026-11-01, are pinned at
+`4e8d4cb`, the head after the 59-shader expansion of 2026-09-08/09. Seven more,
+`sg-uptime`, `sg-glower` and `sg-slipface` from 2026-11-02, `sg-nave` and
+`sg-conduit` from 2026-11-03, and `sg-engraving` and `sg-agate` from 2026-11-04,
+are pinned at `bb53438`. The last three, `sg-slotlight`, `sg-teeming` and
+`sg-shimmer` from 2026-11-05, are pinned at `6701714`, the head that day; none
+of the three exists at `bb53438`. Nothing was
 re-pinned: a commit is a coordinate, not a version, and the seventeen still
 resolve at theirs.
 
 Both families' `meta.json` carries a `deviations` list. For the shader.gallery
-twenty-five it is load-bearing rather than bookkeeping: their palettes and their poster
+thirty-seven it is load-bearing rather than bookkeeping: their palettes and their poster
 post chain (bloom, grain, vignette, dither) live in `@shader-gallery/runtime`, a
 package paw-fx does not vendor, so the palettes here are ours and the output does
 not match the upstream posters. Both are declared per effect, with `kind: "ours"`.
