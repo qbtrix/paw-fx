@@ -159,6 +159,7 @@ necessary departure from reading as invention.
 | rotate-scroll-gallery | MIT | [codrops/RotatingOnScrollAnimations](https://github.com/codrops/RotatingOnScrollAnimations) `ebbe2c9`, `js/index5.js` + `js/{index,index3,index4}.js`, `css/base.css`, `index.html` |
 | dither-relief | MIT | [codepen.io/damarberlari/pen/pvgKamj](https://codepen.io/damarberlari/pen/pvgKamj), snapshot `774ee937`, retrieved 2026-09-07 |
 | glass-transition | MIT | [codepen.io/filipz/pen/JoGNQzm](https://codepen.io/filipz/pen/JoGNQzm), snapshot `504e2901`, retrieved 2026-09-07 |
+| bg-scale-hover | MIT | [codrops/BackgroundScaleHoverEffect](https://github.com/codrops/BackgroundScaleHoverEffect) `5ec048fc`, `src/js/screen.js` + `src/js/navigation.js` + `src/css/base.css` |
 
 ## The seven Codrops ports
 
