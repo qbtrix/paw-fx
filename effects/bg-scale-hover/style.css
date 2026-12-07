@@ -1,81 +1,108 @@
-/* Copyright (c) 2009 - 2020 [Codrops] — MIT */
+/* bg-scale-hover: the CSS half. Copyright (c) 2009 - 2020 Codrops, MIT.
+   Layout and colours follow upstream's src/css/base.css (demo 1): a column
+   menu over a stack of full-bleed screens. Each screen is two layers of the
+   same picture: a dimmed full-bleed one (the layer index.js scales) and a
+   bright one cut to a window by --fx-clip. With JavaScript off the first
+   screen shows, which is upstream's own resting state.
 
-:root {
-  --fx-text-color: #e5e3e0;
-  --fx-bg-color: #000;
-  --fx-link-color: #e5e3e0;
-  --fx-link-hover: #fff;
-  --fx-menu-bg: #282b27;
-  --fx-clip-path: polygon(37% 15%, 63% 15%, 63% 85%, 37% 85%);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --fx-text-color: #e5e3e0;
-    --fx-bg-color: #000;
-    --fx-link-color: #e5e3e0;
-    --fx-link-hover: #fff;
-    --fx-menu-bg: #282b27;
-  }
-}
-
-[data-fx-live] {
-  background-color: var(--fx-bg-color);
-  color: var(--fx-text-color);
+   Stacking inside .fx-bg-scale__screens follows upstream: every item sits at
+   z-index 1, the first starts at 100, and index.js lifts the outgoing item to
+   10 while it fades. */
+.fx-bg-scale {
+  --fx-bg: #000;
+  --fx-ink: #e5e3e0;
+  --fx-item-bg: #282b27;
+  --fx-tag: #f0b579;
+  --fx-link: #fff;
+  --fx-link-hover: #f0b579;
+  --fx-clip: polygon(37% 15%, 63% 15%, 63% 85%, 37% 85%);
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  min-height: 400px;
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 2rem clamp(1.25rem, 6vw, 5rem);
+  background: var(--fx-bg);
+  color: var(--fx-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Inter", sans-serif;
 }
 
-.bg-scale-nav {
+.fx-bg-scale__screens,
+.fx-bg-scale__item,
+.fx-bg-scale__screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.fx-bg-scale__screens {
+  z-index: 0;
+}
+
+.fx-bg-scale__item {
+  opacity: 0;
+  background: var(--fx-item-bg);
+  z-index: 1;
+}
+
+.fx-bg-scale__item:first-child {
+  opacity: 1;
+  z-index: 100;
+}
+
+.fx-bg-scale__screen {
+  background: var(--fx-bg-img) 50% 50% / cover no-repeat;
+  will-change: opacity;
+}
+
+.fx-bg-scale__screen--full {
+  opacity: 0.6;
+  will-change: transform;
+}
+
+.fx-bg-scale__screen--clip {
+  clip-path: var(--fx-clip);
+}
+
+.fx-bg-scale__menu {
   position: relative;
-  z-index: 10;
+  z-index: 1;
   display: flex;
-  gap: 2rem;
-  padding: 2rem;
-  background: var(--fx-menu-bg);
+  flex-direction: column;
+  user-select: none;
 }
 
-.bg-scale-nav a {
-  color: var(--fx-link-color);
+.fx-bg-scale__entry {
+  display: inline-block;
+  margin: 2vh 0;
+  text-align: left;
+}
+
+.fx-bg-scale__tag {
+  display: block;
+  color: var(--fx-tag);
+  font-size: 0.9rem;
+  text-shadow: 0 1px 12px var(--fx-bg);
+}
+
+.fx-bg-scale__link {
+  display: block;
+  color: var(--fx-link);
+  font-family: ui-serif, Georgia, "Times New Roman", serif;
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
   text-decoration: none;
-  font-weight: 500;
-  transition: color 0.3s;
+  text-shadow: 0 2px 24px var(--fx-bg);
   cursor: pointer;
 }
 
-.bg-scale-nav a:hover {
+.fx-bg-scale__link:hover,
+.fx-bg-scale__link:focus-visible {
   color: var(--fx-link-hover);
-}
-
-.bg-scale-items {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.bg-scale-item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  clip-path: var(--fx-clip-path);
-  background-size: cover;
-  background-position: center;
-}
-
-.bg-scale-item:first-child {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .bg-scale-item {
-    opacity: 1 !important;
-    animation: none !important;
-  }
+  outline: none;
 }

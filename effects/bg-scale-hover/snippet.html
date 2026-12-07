@@ -1,19 +1,43 @@
-<section data-fx-live data-fx="bg-scale-hover">
-  <link rel="stylesheet" href="/_fx/effects/bg-scale-hover/style.css">
-
-  <nav class="bg-scale-nav">
-    <a href="#">Home</a>
-    <a href="#">Gallery</a>
-    <a href="#">About</a>
-    <a href="#">Contact</a>
-  </nav>
-
-  <div class="bg-scale-items">
-    <div class="bg-scale-item" style="background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%);"></div>
-    <div class="bg-scale-item" style="background-image: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);"></div>
-    <div class="bg-scale-item" style="background-image: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);"></div>
-    <div class="bg-scale-item" style="background-image: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);"></div>
+<!-- bg-scale-hover section. Finished at rest with CSS alone: the first screen
+     shows behind the menu, and index.js swaps screens as links are hovered or
+     focused. Each --fx-bg-img is a slot: put a photo url() there. The _fx
+     paths are root-absolute because a site always sits at the origin root. -->
+<link rel="stylesheet" href="/_fx/effects/bg-scale-hover/style.css">
+<section class="fx-bg-scale" data-fx="bg-scale-hover">
+  <div class="fx-bg-scale__screens" aria-hidden="true">
+    <div class="fx-bg-scale__item" style="--fx-bg-img: linear-gradient(135deg, #e0a35c 0%, #b4472f 55%, #3a1c2c 100%);">
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--full"></div>
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--clip"></div>
+    </div>
+    <div class="fx-bg-scale__item" style="--fx-bg-img: linear-gradient(160deg, #7fd1c4 0%, #2f7f86 50%, #14323f 100%);">
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--full"></div>
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--clip"></div>
+    </div>
+    <div class="fx-bg-scale__item" style="--fx-bg-img: linear-gradient(200deg, #f3d27a 0%, #c9793a 50%, #4a2a1a 100%);">
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--full"></div>
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--clip"></div>
+    </div>
+    <div class="fx-bg-scale__item" style="--fx-bg-img: linear-gradient(120deg, #b9c6f2 0%, #6a6fc0 50%, #23204a 100%);">
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--full"></div>
+      <div class="fx-bg-scale__screen fx-bg-scale__screen--clip"></div>
+    </div>
   </div>
-
-  <script type="module" src="/_fx/effects/bg-scale-hover/index.js"></script>
+  <nav class="fx-bg-scale__menu" aria-label="Destinations">
+    <span class="fx-bg-scale__entry">
+      <span class="fx-bg-scale__tag">March, 26</span>
+      <a class="fx-bg-scale__link" href="#">Manila</a>
+    </span>
+    <span class="fx-bg-scale__entry">
+      <span class="fx-bg-scale__tag">April, 12</span>
+      <a class="fx-bg-scale__link" href="#">Jakarta</a>
+    </span>
+    <span class="fx-bg-scale__entry">
+      <span class="fx-bg-scale__tag">June, 10</span>
+      <a class="fx-bg-scale__link" href="#">Bangkok</a>
+    </span>
+    <span class="fx-bg-scale__entry">
+      <span class="fx-bg-scale__tag">September, 17</span>
+      <a class="fx-bg-scale__link" href="#">Hanoi</a>
+    </span>
+  </nav>
 </section>

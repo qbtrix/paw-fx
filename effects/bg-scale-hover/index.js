@@ -1,78 +1,88 @@
-// Copyright (c) 2009 - 2020 [Codrops]
+// Background Scale Hover Effect -- https://github.com/codrops/BackgroundScaleHoverEffect
 // MIT License
+// Copyright (c) 2009 - 2020 [Codrops](https://tympanus.net/codrops)
+//
+// bg-scale-hover: a port of codrops/BackgroundScaleHoverEffect at commit
+// 5ec048fcd4d43d7ec80260c2037065e6f77d6011, src/js/navigation.js and
+// src/js/screen.js. Hovering a menu link swaps the full-bleed screen behind
+// the menu: the old one fades out on top while the new one settles from
+// scale 1.07 to 1 underneath. Upstream drives the two tweens with GSAP; here
+// they run on the vendored anime.js with the same durations and curve (see
+// meta.json deviations). Invariant: showScreen and hideScreen keep upstream's
+// z-index order, or the fade happens under the incoming screen and is unseen.
+import { animate, utils } from '../../vendor/anime.esm.js';
 
-import anime from '../../vendor/anime.esm.js';
+const DEFAULTS = { duration: 1800 };
 
 export function mount(el, opts = {}) {
-  const DOM = {
-    links: [...el.querySelectorAll('a')],
-    items: [...el.querySelectorAll('.bg-scale-item')],
-  };
+  const resting = { update() {}, destroy() {} };
+  if (!el || typeof document === 'undefined') return resting;
+
+  const o = Object.assign({}, DEFAULTS, opts);
+  const reduced = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // screen.js: one Screen per .screen__item, with its full-bleed layer.
+  const links = [...el.querySelectorAll('.fx-bg-scale__link')];
+  const screens = [...el.querySelectorAll('.fx-bg-scale__item')].map((item) => ({
+    el: item,
+    full: item.querySelector('.fx-bg-scale__screen--full'),
+  }));
+  if (!links.length || !screens.length) return resting;
 
   let current = 0;
-  let isAnimating = false;
 
-  if (DOM.items.length === 0) return { update() {}, destroy() {} };
-
-  const showItem = (item) => {
-    anime({
-      targets: item,
-      opacity: [0, 1],
-      duration: 600,
-      easing: 'easeOutQuad',
-    });
+  // navigation.js showScreen(): Power2.easeOut is GSAP's cubic ease-out.
+  const showScreen = (screen) => {
+    utils.set(screen.el, { opacity: 1, zIndex: 1 });
+    if (reduced || !screen.full) return;
+    animate(screen.full, { scale: [1.07, 1], duration: o.duration, ease: 'outCubic' });
   };
 
-  const hideItem = (item) => {
-    anime({
-      targets: item,
-      opacity: 1,
+  // navigation.js hideScreen(): the outgoing screen fades on top, then drops back.
+  const hideScreen = (screen) => {
+    if (reduced) { utils.set(screen.el, { opacity: 0, zIndex: 1 }); return; }
+    utils.set(screen.el, { zIndex: 10 });
+    animate(screen.el, {
+      opacity: 0,
       duration: 400,
-      easing: 'easeOutQuad',
+      ease: 'outCubic',
+      onComplete: () => utils.set(screen.el, { zIndex: 1 }),
     });
   };
 
-  const onMouseEnter = (ev) => {
-    if (isAnimating) return;
+  const onEnter = (ev) => {
+    const position = links.indexOf(ev.currentTarget);
+    if (position === current || !screens[position]) return;
 
-    const position = DOM.links.indexOf(ev.target);
-    if (position === current) return;
-
-    isAnimating = true;
-    const prevItem = DOM.items[current];
-    const nextItem = DOM.items[position];
-
+    const currentScreen = screens[current];
+    const nextScreen = screens[position];
     current = position;
 
-    // Kill any running animations
-    anime.set([prevItem, nextItem], {});
-
-    // Hide previous
-    hideItem(prevItem);
-
-    // Show next
-    showItem(nextItem);
-
-    anime({
-      targets: nextItem,
-      scale: [1.1, 1],
-      duration: 1800,
-      easing: 'easeOutPower2',
-      delay: 200,
-      complete: () => { isAnimating = false; },
-    });
+    utils.remove([currentScreen.el, nextScreen.el]);
+    hideScreen(currentScreen);
+    showScreen(nextScreen);
   };
 
-  DOM.links.forEach((link) => {
-    link.addEventListener('mouseenter', onMouseEnter);
+  links.forEach((link) => {
+    link.addEventListener('mouseenter', onEnter);
+    link.addEventListener('focus', onEnter);
   });
+  el.setAttribute('data-fx-live', '');
 
   return {
-    update() {},
+    update(next = {}) { Object.assign(o, next); },
     destroy() {
-      DOM.links.forEach((link) => {
-        link.removeEventListener('mouseenter', onMouseEnter);
+      links.forEach((link) => {
+        link.removeEventListener('mouseenter', onEnter);
+        link.removeEventListener('focus', onEnter);
       });
+      screens.forEach((s) => {
+        utils.remove([s.el, s.full]);
+        s.el.style.removeProperty('opacity');
+        s.el.style.removeProperty('z-index');
+        if (s.full) s.full.style.removeProperty('transform');
+      });
+      el.removeAttribute('data-fx-live');
     },
   };
 }
@@ -81,17 +91,10 @@ export const meta = {
   name: 'bg-scale-hover',
   kind: 'effect',
   version: '1.0.0',
-  category: 'gallery',
-  tags: ['hover', 'background', 'navigation', 'image'],
-  summary: 'Navigation menu with a full-bleed background image that scales up on item hover, revealed through an expanding clip window.',
+  category: 'menu',
   needs: ['anime'],
-  options: {
-    duration: { type: 'number', default: 1800, description: 'Animation duration in ms' },
-  },
   license: 'MIT',
-  origin: {
-    repo: 'codrops/BackgroundScaleHoverEffect',
-    commit: '5ec048fcd4d43d7ec80260c2037065e6f77d6011',
-    path: ['src/js/screen.js', 'src/js/navigation.js', 'src/css/base.css'],
+  options: {
+    duration: { type: 'number', default: 1800, min: 400, max: 4000, step: 100, description: "How long the incoming screen takes to settle from scale 1.07 to 1, in milliseconds. Upstream's 1.8 s." },
   },
 };
